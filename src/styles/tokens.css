@@ -1,0 +1,45 @@
+/* Design tokens — Baby shower de Emmanuel 🦕 */
+:root {
+  --paper:  #f7f2e8;
+  --sheet:  #fffdf8;
+  --jungle: #3f6b4a;
+  --sage:   #8fae7e;
+  --mint:   #cfe3c4;
+  --orange: #e59a5c;
+  --gold:   #c9a45c;
+  --ink:    #2f3d33;
+  --muted:  #6f7d70;
+
+  --radius-card: 12px;
+  --radius-btn: 12px;
+  --shadow-card: 0 16px 40px #2f3d3330;
+  --shadow-btn: 0 4px 0 #2c4d35;
+  --shadow-btn-alt: 0 3px 0 #d4c8a8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font: 16px/1.5 Nunito, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+@media (min-width: 520px) {
+  body {
+    background: var(--mint);
+  }
+}

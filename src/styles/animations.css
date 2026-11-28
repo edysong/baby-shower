@@ -1,0 +1,60 @@
+/* CSS animations — dinosaur theme, based on intro-referencia.html */
+
+/* Leaves sway — wrapper divs get the transform + animation */
+.leaves-top {
+  transform-origin: 50% 0;
+  transform: translateY(-24%);
+  animation: swayT 6s ease-in-out infinite alternate;
+}
+.leaves-bottom {
+  transform-origin: 50% 100%;
+  transform: translateY(26%);
+  animation: swayB 7s ease-in-out infinite alternate;
+}
+.leaves-top img,
+.leaves-bottom img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@keyframes swayT {
+  from { transform: translateY(-24%) rotate(-0.6deg); }
+  to   { transform: translateY(calc(-24% + 3px)) rotate(0.6deg); }
+}
+@keyframes swayB {
+  from { transform: translateY(26%) rotate(0.5deg); }
+  to   { transform: translateY(calc(26% - 3px)) rotate(-0.5deg); }
+}
+
+/* Ptero body tilt */
+.ptero-bob {
+  position: relative;
+  animation: tilt 1.2s ease-in-out infinite alternate;
+}
+@keyframes tilt {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(2deg); }
+}
+
+/* Carried egg swing */
+.egg-carried {
+  transform-origin: 50% 0;
+  animation: swing 1s ease-in-out infinite alternate;
+}
+@keyframes swing {
+  from { transform: translateX(-50%) rotate(-6deg); }
+  to   { transform: translateX(-50%) rotate(6deg); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .leaves-top,
+  .leaves-bottom,
+  .ptero-bob,
+  .egg-carried {
+    animation: none !important;
+    transform: none;
+  }
+  .leaves-top { transform: translateY(-24%); }
+  .leaves-bottom { transform: translateY(26%); }
+}
