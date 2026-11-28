@@ -34,7 +34,7 @@ export function GiftList({ show, onBack }: GiftListProps) {
         style={{
           position: 'absolute',
           inset: 0,
-          zIndex: 8,
+          zIndex: 22,
           display: 'flex',
           flexDirection: 'column',
           transform: show ? 'translateY(0)' : 'translateY(100%)',
