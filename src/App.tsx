@@ -4,7 +4,11 @@ import { Letter } from './components/Letter/Letter'
 import { GiftIntro } from './components/Gifts/GiftIntro'
 import { GiftList } from './components/Gifts/GiftList'
 import { RSVPForm } from './components/RSVP/RSVPForm'
+import { AdminView } from './components/Admin/AdminView'
 import { useRSVP } from './hooks/useRSVP'
+
+const ADMIN_KEY = 'nico'
+const isAdmin = new URLSearchParams(window.location.search).get('admin') === ADMIN_KEY
 import { useIntro } from './hooks/useIntro'
 import { hasSeenIntro } from './lib/guest'
 
@@ -68,6 +72,12 @@ export default function App() {
     setPhase('intro')
     setShowGifts(false)
   }, [])
+
+  if (isAdmin) return (
+    <div style={{ maxWidth: 480, margin: '0 auto', height: '100svh', position: 'relative', overflow: 'hidden', background: 'var(--paper)' }}>
+      <AdminView />
+    </div>
+  )
 
   return (
     <div
