@@ -5,7 +5,7 @@ import type { Gift } from '../../hooks/useGifts'
 import triCameraSrc from '../../assets/img/personajes/tri-camera.webp'
 import leafMintSrc  from '../../assets/img/decor/leaf-mint.webp'
 
-const CATEGORIES = ['Aseo y cuidado', 'Ropa', 'Alimentación', 'Habitación', 'Paseo', 'Juguetes', 'Regalos grandes']
+const CATEGORIES = ['Aseo y cuidado', 'Ropa', 'Alimentación', 'Paseo', 'Juguetes', 'Regalos grandes']
 
 interface GiftListProps {
   show: boolean
