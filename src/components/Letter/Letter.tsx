@@ -6,9 +6,11 @@ import fp1 from '../../assets/img/decor/footprint-1.webp'
 interface LetterProps {
   show: boolean
   onGifts: () => void
+  onRSVP: () => void
+  rsvpDone: boolean
 }
 
-export function Letter({ show, onGifts }: LetterProps) {
+export function Letter({ show, onGifts, onRSVP, rsvpDone }: LetterProps) {
   const { postmark } = EVENT
   const footprint = (
     <img src={fp1} alt="" decoding="async" width={90} height={100}
@@ -142,6 +144,21 @@ export function Letter({ show, onGifts }: LetterProps) {
             onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = ''; (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-btn)' }}
           >
             Elegir qué llevo
+          </button>
+          <button
+            type="button"
+            onClick={onRSVP}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              minHeight: 50, borderRadius: 12, border: 0,
+              background: rsvpDone ? '#7a9e7e' : 'var(--orange)', color: '#fff',
+              font: "800 18px 'Baloo 2', sans-serif",
+              cursor: 'pointer', boxShadow: 'var(--shadow-btn)',
+            }}
+            onPointerDown={e => { if (!rsvpDone) { (e.currentTarget as HTMLElement).style.transform = 'translateY(3px)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none' } }}
+            onPointerUp={e => { (e.currentTarget as HTMLElement).style.transform = ''; (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-btn)' }}
+          >
+            {rsvpDone ? '¡Asistencia confirmada ✓' : 'Confirmar asistencia'}
           </button>
           <a
             href={EVENT.mapsUrl}

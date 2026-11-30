@@ -3,6 +3,8 @@ import { DinoScene } from './components/Scene/DinoScene'
 import { Letter } from './components/Letter/Letter'
 import { GiftIntro } from './components/Gifts/GiftIntro'
 import { GiftList } from './components/Gifts/GiftList'
+import { RSVPForm } from './components/RSVP/RSVPForm'
+import { useRSVP } from './hooks/useRSVP'
 import { useIntro } from './hooks/useIntro'
 import { hasSeenIntro } from './lib/guest'
 
@@ -17,6 +19,8 @@ export default function App() {
   const [phase, setPhase] = useState<Phase>(() => hasSeenIntro() ? 'letter' : 'intro')
   const [showGifts, setShowGifts] = useState(false)
   const [showGiftIntro, setShowGiftIntro] = useState(false)
+  const [showRSVP, setShowRSVP] = useState(false)
+  const { status: rsvpStatus } = useRSVP()
 
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -173,6 +177,8 @@ export default function App() {
       <Letter
         show={phase !== 'intro'}
         onGifts={() => setShowGiftIntro(true)}
+        onRSVP={() => setShowRSVP(true)}
+        rsvpDone={rsvpStatus === 'done'}
       />
 
       {/* Gift intro page — z:25, slides in from right */}
@@ -186,6 +192,12 @@ export default function App() {
       <GiftList
         show={showGifts}
         onBack={() => setShowGifts(false)}
+      />
+
+      {/* RSVP form — z:26 */}
+      <RSVPForm
+        show={showRSVP}
+        onClose={() => setShowRSVP(false)}
       />
 
       {/* Skip button — z:40 */}
