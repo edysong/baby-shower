@@ -99,9 +99,9 @@ export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
           font: '400 15px/1.7 Nunito, sans-serif',
           color: 'var(--ink)',
         }}>
-          Si deseas acompañar este hermoso momento con un presente, nos encantaría recibir{' '}
+          Con mucho cariño, nos encantaría recibir{' '}
           <strong>{diaperText}</strong>{' '}
-          y un lindo detalle que puedes elegir de nuestra lista, o sorprendernos con el obsequio que prefieras.
+          y algo especial de nuestra lista. También puedes sorprendernos con el detalle que prefieras.
         </p>
 
         {/* CTA */}
@@ -139,9 +139,9 @@ export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
           font: '400 14px/1.65 Nunito, sans-serif',
           color: 'var(--ink)',
         }}>
-          Te agradecemos marcar el regalo como{' '}
-          <strong>reservado</strong>{' '}
-          para evitar duplicados. Los regalos de la lista son una referencia visual, puedes elegir la marca o presentación que prefieras.
+          Para no repetir regalos, recuerda marcar el que elijas como{' '}
+          <strong>reservado</strong>.{' '}
+          ¡Gracias por ser parte de este momento tan especial!
         </p>
 
         {/* Bottom — dino + date */}
