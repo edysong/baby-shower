@@ -7,6 +7,11 @@ interface GiftIntroProps {
   onClose: () => void
 }
 
+const diaperStage = new URLSearchParams(window.location.search).get('p')
+const diaperText = diaperStage === '2' ? 'pañales etapa 2'
+                 : diaperStage === '3' ? 'pañales etapa 3'
+                 : 'pañales etapa 3 o 4'
+
 export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
   return (
     <div
@@ -95,7 +100,7 @@ export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
           color: 'var(--ink)',
         }}>
           Si deseas acompañar este hermoso momento con un presente, nos encantaría recibir{' '}
-          <strong>pañales etapa 3 o 4</strong>{' '}
+          <strong>{diaperText}</strong>{' '}
           y un lindo detalle que puedes elegir de nuestra lista, o sorprendernos con el obsequio que prefieras.
         </p>
 

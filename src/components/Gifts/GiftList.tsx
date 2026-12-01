@@ -7,9 +7,6 @@ import leafMintSrc  from '../../assets/img/decor/leaf-mint.webp'
 
 const BASE_CATEGORIES = ['Aseo y cuidado', 'Ropa', 'Alimentación', 'Paseo', 'Juguetes', 'Regalos grandes']
 
-// Read ?p=2 or ?p=3 from URL once
-const diaperStage = new URLSearchParams(window.location.search).get('p') ?? undefined
-
 interface GiftListProps {
   show: boolean
   onBack: () => void
@@ -18,16 +15,9 @@ interface GiftListProps {
 export function GiftList({ show, onBack }: GiftListProps) {
   const { status, gifts: allGifts, toast, clearToast, claim, release, retry } = useGifts()
 
-  // Filter pañales based on URL param
-  const gifts = allGifts.filter(g => {
-    if (g.category !== 'Pañales') return true
-    if (!diaperStage) return false
-    return g.name.includes(`etapa ${diaperStage}`)
-  })
+  const gifts = allGifts.filter(g => g.category !== 'Pañales')
 
-  const CATEGORIES = diaperStage
-    ? ['Pañales', ...BASE_CATEGORIES]
-    : BASE_CATEGORIES
+  const CATEGORIES = BASE_CATEGORIES
 
   const claimed = gifts.filter(g => g.claimed_by_name).length
   const total = gifts.length
