@@ -65,14 +65,33 @@ export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
         width: '100%',
       }}>
 
-        {/* Title */}
+        {/* Title: BABY / List */}
         <h1 style={{
-          margin: '0 0 20px',
-          font: "800 26px/1.2 'Baloo 2', sans-serif",
+          margin: '0 0 2px',
+          font: "800 40px/1 'Baloo 2', sans-serif",
           color: 'var(--jungle)',
+          letterSpacing: '2px',
         }}>
-          Un regalo para nuestro bebé 🍼
+          BABY
         </h1>
+        <div style={{
+          font: '500 36px/1 Caveat, cursive',
+          color: 'var(--sage)',
+          fontStyle: 'italic',
+          marginBottom: 24,
+        }}>
+          List
+        </div>
+
+        {/* Divider dots */}
+        <div style={{ display: 'flex', gap: 5, marginBottom: 20 }}>
+          {[0,1,2].map(i => (
+            <div key={i} style={{
+              width: 5, height: 5, borderRadius: '50%',
+              background: 'var(--sage)', opacity: 0.5,
+            }} />
+          ))}
+        </div>
 
         {/* Message 1 */}
         <p style={{
