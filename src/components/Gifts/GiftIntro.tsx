@@ -65,43 +65,23 @@ export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
         width: '100%',
       }}>
 
-        {/* Title: BABY / List */}
+        {/* Title */}
         <h1 style={{
-          margin: '0 0 2px',
-          font: "800 40px/1 'Baloo 2', sans-serif",
+          margin: '0 0 20px',
+          font: "800 26px/1.2 'Baloo 2', sans-serif",
           color: 'var(--jungle)',
-          letterSpacing: '2px',
         }}>
-          BABY
+          Un regalo para nuestro bebé 🍼
         </h1>
-        <div style={{
-          font: '500 36px/1 Caveat, cursive',
-          color: 'var(--sage)',
-          fontStyle: 'italic',
-          marginBottom: 24,
-        }}>
-          List
-        </div>
 
-        {/* Divider dots */}
-        <div style={{ display: 'flex', gap: 5, marginBottom: 20 }}>
-          {[0,1,2].map(i => (
-            <div key={i} style={{
-              width: 5, height: 5, borderRadius: '50%',
-              background: 'var(--sage)', opacity: 0.5,
-            }} />
-          ))}
-        </div>
-
-        {/* Message 1 — mentions diapers stage 3 & 4 */}
+        {/* Message 1 */}
         <p style={{
           margin: '0 0 22px',
           font: '400 15px/1.7 Nunito, sans-serif',
           color: 'var(--ink)',
         }}>
-          Con mucho cariño, nos encantaría recibir{' '}
-          <strong>{diaperText}</strong>{' '}
-          y algo especial de nuestra lista. También puedes sorprendernos con el detalle que prefieras.
+          Nos haría mucha ilusión recibir <strong>{diaperText}</strong> y algún detalle de nuestra lista.<br />
+          Y si prefieres sorprendernos, ¡también será bienvenido!
         </p>
 
         {/* CTA */}
@@ -135,13 +115,19 @@ export function GiftIntro({ show, onView, onClose }: GiftIntroProps) {
 
         {/* Message 2 */}
         <p style={{
-          margin: '0 0 28px',
+          margin: '0 0 12px',
           font: '400 14px/1.65 Nunito, sans-serif',
           color: 'var(--ink)',
         }}>
-          Para no repetir regalos, recuerda marcar el que elijas como{' '}
-          <strong>reservado</strong>.{' '}
-          ¡Gracias por ser parte de este momento tan especial!
+          Cuando elijas tu regalo, márcalo como <strong>reservado</strong> para que nadie lo repita.
+        </p>
+
+        <p style={{
+          margin: '0 0 28px',
+          font: '400 14px/1.65 Nunito, sans-serif',
+          color: 'var(--muted)',
+        }}>
+          Gracias por acompañarnos en este momento tan especial 🤍
         </p>
 
         {/* Bottom — dino + date */}
